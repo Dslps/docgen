@@ -1,0 +1,88 @@
+:root { --bg:#fff; --fg:#333; --fg-strong:#222; --muted:#777; --label:#555; --border:#ddd; --border-ctl:#b8b8b8; --panel:#fafafa; --btn:#f6f6f6; --btn-hover:#ebebeb; --chip:#eef3fb; --chip-border:#b7c9e8; --active:#e0e8f5; --accent:#3a7bd5; --link:#3a7bd5; --disabled:#f1f1f1; --th:#f3f3f3; --err:#b00020; --err-bg:#fdecee; --ok:#2e7d32; --ok-bg:#eaf5ea; }
+/* dark editor theme: switched on from plugin.js (onThemeChanged) */
+:root.dark { --bg:#333; --fg:#fff; --fg-strong:#fff; --muted:#bdbdbd; --label:#d5d5d5; --border:#555; --border-ctl:#777; --panel:#3b3b3b; --btn:#4a4a4a; --btn-hover:#585858; --chip:#3d4b63; --chip-border:#5d7399; --active:#3d4b63; --accent:#4d8fe8; --link:#7fb3ff; --disabled:#444; --th:#444; --err:#ff8a98; --err-bg:#4a2a2f; --ok:#8bd48f; --ok-bg:#2b3f2c; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { font: 13px/1.4 Arial, sans-serif; color: var(--fg); background: var(--bg); }
+/* the panel scrolls inside #app: the editor's own plugin page does not scroll */
+#app { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 8px 8px 0; }
+
+h4 { margin: 14px 0 5px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--label); }
+p { margin: 4px 0 6px; }
+.muted { color: var(--muted); font-size: 12px; }
+.error { color: var(--err); white-space: pre-wrap; margin: 6px 0; padding: 6px 8px; background: var(--err-bg); border-radius: 4px; overflow-wrap: anywhere; }
+.ok { color: var(--ok); margin: 6px 0; padding: 6px 8px; background: var(--ok-bg); border-radius: 4px; overflow-wrap: anywhere; }
+
+/* controls: one look for every field and button, nothing wider than the panel */
+input, select, button { font: inherit; min-width: 0; max-width: 100%; }
+input, select { width: 100%; height: 28px; padding: 2px 6px; border: 1px solid var(--border-ctl); border-radius: 3px; background: var(--bg); color: var(--fg-strong); }
+input:focus, select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+input:disabled, select:disabled { background: var(--disabled); color: var(--muted); }
+input[type=checkbox], input[type=radio] { width: auto; height: auto; margin: 2px 0 0; flex: none; }
+select { text-overflow: ellipsis; }
+button { height: 28px; cursor: pointer; border: 1px solid var(--border-ctl); background: var(--btn); border-radius: 3px; padding: 0 10px; white-space: nowrap; }
+button:hover { background: var(--btn-hover); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { filter: brightness(.92); }
+button.active { background: var(--active); border-color: var(--accent); }
+button.danger { color: var(--err); }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.tabs button { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; }
+
+.card { border: 1px solid var(--border); border-radius: 5px; padding: 8px; margin-bottom: 8px; background: var(--bg); }
+.card .card { background: var(--panel); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; }
+.card-head b { overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.chip { height: 24px; padding: 0 8px; background: var(--chip); border-color: var(--chip-border); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* source card buttons: the main ones fill the width, the rest sit in one compact line */
+.actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.actions > .primary { flex: 1 1 auto; }
+.actions-sub { display: flex; gap: 4px; flex: 1 1 100%; }
+.actions-sub button { flex: 1 1 0; padding: 0 4px; }
+
+.row { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
+.row > * { flex: 1 1 0; }
+.row > .fit { flex: none; width: auto; }
+.row > .limit { width: 80px; }
+.row > .fit.danger { width: 28px; padding: 0; }
+
+/* radio options and checkbox lists: one item per line, long text wraps under itself */
+.opt, .scroll label, .tree label, .checks label { display: flex; gap: 6px; align-items: flex-start; padding: 2px 0; }
+.opt { margin-bottom: 2px; }
+.tree { margin-left: 14px; }
+.toggle { cursor: pointer; color: var(--link); display: block; padding: 2px 0; overflow-wrap: anywhere; }
+.checks { max-height: 140px; overflow-y: auto; border: 1px solid var(--border-ctl); border-radius: 3px; padding: 4px 6px; margin: 4px 0; }
+
+.fmt { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.card select, .card input[type=date], .card input[type=number], .card input[type=datetime-local] { margin: 3px 0; }
+.card .row select, .card .row input { margin: 0; }
+.scroll { background: var(--bg); color: var(--fg); max-height: 200px; overflow: auto; border: 1px solid var(--border); border-radius: 4px; padding: 4px 6px; }
+.actions + .scroll, .actions + table { margin-top: 8px; }
+
+table.preview { border-collapse: collapse; font-size: 12px; width: 100%; background: var(--bg); color: var(--fg); }
+table.preview td, table.preview th { background: var(--bg); color: var(--fg); border: 1px solid var(--border); padding: 2px 4px; text-align: left; vertical-align: top; }
+table.preview th { background: var(--th); color: var(--fg); position: sticky; top: 0; }
+
+/* save / check / cancel stay visible while the long form scrolls */
+.footer { position: sticky; bottom: 0; display: flex; gap: 4px; margin: 12px -8px 0; padding: 8px; background: var(--bg); border-top: 1px solid var(--border); z-index: 5; }
+.footer button { flex: 1 1 0; padding: 0 4px; }
+.fmts summary { cursor: pointer; }
+.fmts[open] summary { margin-bottom: 4px; }
+.card > label:not(.fmt) { display: flex; gap: 6px; align-items: flex-start; padding: 2px 0; }
+
+button.wide { width: 100%; margin: 2px 0; }
+
+.advanced-link { margin: 14px 0 8px; text-align: center; }
+.advanced-link a { color: var(--link); }
+details > summary { cursor: pointer; }
+
+.opt { margin: 6px 0; }
+ul.asked { margin: 6px 0 0; padding-left: 18px; }
+
+/* own attributes: inner attributes are indented under their parent */
+.attr { border-left: 2px solid var(--border); padding-left: 8px; margin: 6px 0 6px 2px; }
+.attr-kids { margin-left: 2px; }
+pre.sample { font: 11px/1.4 Consolas, monospace; background: var(--panel); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; padding: 6px; margin: 4px 0; max-height: 180px; overflow: auto; }
